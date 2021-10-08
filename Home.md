@@ -1,7 +1,12 @@
+# MetaMask DeCloak
+
 Welcome to the metamask-decloak wiki!
 
 
-Rationalize build system arguments (#12047)
+### Building Development MetaMask
+
+> Rationalize build system arguments (#12047)
+
 This rationalizes how arguments are passed to and parsed by the build system. To accomplish this, everything that isn't an environment variable from `.metamaskrc` or our CI environment is now passed as an argument on the command line.
 
 Of such arguments, the `entryTask` is still expected as a positional argument in the first position (i.e. `process.argv[2]`), but everything else must be passed as a named argument. We use `minimist` to parse the arguments, and set defaults to preserve existing behavior.
